@@ -514,11 +514,27 @@
       if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
     };
 
-    shots.forEach((shot, i) => {
-      shot.addEventListener('click', (e) => {
-        e.preventDefault();
+    /* Délégation : le clic fonctionne même si le DOM est reconstruit,
+       et si la visionneuse échoue on laisse le lien s'ouvrir tout seul. */
+    document.addEventListener('click', (e) => {
+      const trigger = e.target instanceof Element ? e.target.closest('[data-full]') : null;
+      if (!trigger) return;
+      const i = shots.indexOf(trigger);
+      if (i < 0) return;
+      try {
         show(i);
-      });
+        e.preventDefault();
+      } catch (err) {
+        /* on ne bloque pas : le href de l'ancre ouvre la photo dans un onglet */
+      }
+    });
+
+    /* Si le grand format ne charge pas, on ouvre l'original plutôt que du noir. */
+    lbImg.addEventListener('error', () => {
+      if (!open) return;
+      const url = lbImg.getAttribute('src');
+      if (url) window.open(url, '_blank', 'noopener');
+      hide();
     });
 
     lbClose.addEventListener('click', hide);
