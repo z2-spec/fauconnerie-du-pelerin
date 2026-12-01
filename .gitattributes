@@ -1,0 +1,15 @@
+# Normalise les fins de ligne : LF dans le dépôt, natif au checkout.
+* text=auto eol=lf
+
+*.html text
+*.css  text
+*.js   text
+*.md   text
+
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.webp binary
+*.ico  binary
+*.woff binary
+*.woff2 binary

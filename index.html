@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fauconnerie du Pèlerin — L'art du vol</title>
+<meta name="description" content="Fauconnerie du Pèlerin : haut-vol, bas-vol, dressage et spectacles de rapaces. Une maison de fauconnerie fondée en 1987, au pied des falaises.">
+<meta name="theme-color" content="#f6f4f0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&family=Figtree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<noscript>
+  <style>
+    .splash, .cursor, .layer--ink { display: none !important; }
+    .name__first[data-mask], .name__last[data-mask] { clip-path: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    body:not(.is-live) .intro,
+    body:not(.is-live) .pad,
+    body:not(.is-live) .book,
+    body:not(.is-live) .socials,
+    body:not(.is-live) .plate { opacity: 1 !important; }
+  </style>
+</noscript>
+</head>
+<body>
+
+<!-- ============ INK SPLASH ============ -->
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash__bar">
+    <p class="splash__roles"><span>Fauconnier</span><i>/</i><span>Écuyer</span><i>/</i><span>Vol libre</span></p>
+  </div>
+  <div class="splash__center">
+    <svg class="splash__name" viewBox="0 0 1000 470" role="presentation">
+      <defs>
+        <clipPath id="splash-wipe"><rect class="splash__wipe" x="0" y="0" width="1000" height="470"></rect></clipPath>
+        <clipPath id="splash-flood"><circle class="splash__flood" cx="0" cy="235" r="70"></circle></clipPath>
+      </defs>
+      <g clip-path="url(#splash-wipe)" text-anchor="middle" class="splash__outline">
+        <text x="500" y="225" font-size="118" letter-spacing="0.02em">FAUCONNERIE</text>
+        <text x="500" y="392" font-size="92" letter-spacing="0.02em" class="splash__last">DU PÈLERIN</text>
+      </g>
+      <g clip-path="url(#splash-flood)" text-anchor="middle">
+        <text x="500" y="225" font-size="118" letter-spacing="0.02em" fill="#ff4829">FAUCONNERIE</text>
+        <text x="500" y="392" font-size="92" letter-spacing="0.02em" fill="#f6f4f0">DU PÈLERIN</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor__trail" id="cursor-trail">
+    <div class="cursor__ring"></div>
+    <div class="cursor__disc">Ouvrir</div>
+  </div>
+  <div class="cursor__dot" id="cursor-dot"></div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <svg width="0" height="0" aria-hidden="true" class="sr-only-svg">
+    <filter id="ink-duotone" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.090 0.25 1 0.965"/>
+        <feFuncG type="table" tableValues="0.078 0.215 0.282 0.957"/>
+        <feFuncB type="table" tableValues="0.071 0.195 0.161 0.941"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="nav__logo" href="#top">Pèlerin</a>
+
+    <p class="nav__status">
+      <span class="nav__dot" aria-hidden="true"></span>
+      En vol
+      <span class="nav__sep" aria-hidden="true">·</span>
+      <span class="nav__detail">saison 2026</span>
+    </p>
+
+    <ul class="nav__left">
+      <li><a class="nav__link is-active" href="#top"><span class="roll"><span>Accueil</span><span aria-hidden="true">Accueil</span></span></a></li>
+      <li><a class="nav__link" href="#rapaces"><span class="roll"><span>Les rapaces</span><span aria-hidden="true">Les rapaces</span></span></a></li>
+    </ul>
+
+    <ul class="nav__right">
+      <li><a class="nav__link" href="#vols"><span class="roll"><span>Les vols</span><span aria-hidden="true">Les vols</span></span></a></li>
+      <li><a class="nav__link" href="#dressage"><span class="roll"><span>Dressage</span><span aria-hidden="true">Dressage</span></span></a></li>
+    </ul>
+
+    <div class="nav__cta">
+      <a class="btn" href="#contact">
+        <span class="btn__label">Réserver</span>
+        <span class="btn__mark" aria-hidden="true">
+          <svg class="btn__arrow btn__arrow--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          <svg class="btn__arrow btn__arrow--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="stage">
+    <div class="canvas" id="canvas">
+
+      <!-- NAME LAYERS -->
+      <div class="layer layer--name layer--base">
+        <h1 class="name">
+          <span class="sr-only">Fauconnerie du Pèlerin</span>
+          <span class="name__first" aria-hidden="true" data-mask>FAUCONNERIE</span>
+          <span class="name__last" aria-hidden="true" data-mask data-reverse>DU PÈLERIN</span>
+        </h1>
+      </div>
+
+      <div class="layer layer--name layer--ink" aria-hidden="true">
+        <div class="name">
+          <span class="name__first name__first--ink">FAUCONNERIE</span>
+          <span class="name__last name__last--ink">DU PÈLERIN</span>
+        </div>
+      </div>
+
+      <!-- PORTRAIT -->
+      <div class="layer layer--portrait layer--base">
+        <figure class="plate" id="plate">
+          <div class="plate__fallback" aria-hidden="true">
+            <svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M50 18c9 0 15 6 15 14 0 5-2 9-5 12"/>
+              <path d="M50 18c-9 0-15 6-15 14 0 5 2 9 5 12"/>
+              <path d="M35 44C24 52 14 70 12 96"/>
+              <path d="M65 44c11 8 21 26 23 52"/>
+              <path d="M50 44v58"/>
+              <path d="M44 30h12"/>
+            </svg>
+          </div>
+          <img class="plate__img" id="hero-img"
+               src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Peregrine_falcon_portrait.jpg/960px-Peregrine_falcon_portrait.jpg"
+               alt="Faucon pèlerin perché, regard fixé hors cadre"
+               width="960" height="1248" fetchpriority="high" decoding="async"
+               onerror="this.closest('.plate').classList.add('is-empty')">
+          <figcaption class="plate__cap">
+            <span>Falco peregrinus</span>
+            <span>Planche I</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="layer layer--portrait layer--ink" aria-hidden="true">
+        <figure class="plate plate--ink">
+          <div class="plate__fallback">
+            <svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M50 18c9 0 15 6 15 14 0 5-2 9-5 12"/>
+              <path d="M50 18c-9 0-15 6-15 14 0 5 2 9 5 12"/>
+              <path d="M35 44C24 52 14 70 12 96"/>
+              <path d="M65 44c11 8 21 26 23 52"/>
+              <path d="M50 44v58"/>
+              <path d="M44 30h12"/>
+            </svg>
+          </div>
+          <img class="plate__img plate__img--ink"
+               src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Peregrine_falcon_portrait.jpg/960px-Peregrine_falcon_portrait.jpg"
+               alt="" width="960" height="1248" decoding="async" loading="lazy"
+               onerror="this.closest('.plate').classList.add('is-empty')">
+        </figure>
+      </div>
+
+      <!-- INTRO -->
+      <div class="intro">
+        <p class="intro__roles"><span>Fauconnier</span><i>/</i><span>Écuyer</span><i>/</i><span>Vol libre</span></p>
+        <p class="intro__headline">
+          <span>L'art ancien de</span>
+          <span>faire revenir</span>
+          <span>un oiseau libre.</span>
+        </p>
+        <hr class="intro__rule">
+        <p class="intro__desc">
+          Nous dressons et faisons voler des rapaces depuis 1987. Haut-vol sur la falaise,
+          bas-vol dans les bois, spectacle et initiation — au bord du vide, là où l'oiseau
+          décide encore de revenir.
+        </p>
+      </div>
+
+      <!-- LETTER PAD -->
+      <section class="pad" id="pad" aria-label="Le mot du fauconnier">
+        <div class="pad__inner">
+          <div class="sheet" id="sheet">
+            <p class="sheet__eyebrow">Le mot du fauconnier</p>
+            <span class="sheet__stamp" id="stamp">Cacheter</span>
+            <p class="sheet__greeting">À demain,</p>
+            <p class="sheet__body" id="letter-body"><span id="letter-text"></span><span class="sheet__caret" id="caret"></span></p>
+            <p class="sheet__meta">Lettre <span id="letter-index">01</span> / 04</p>
+          </div>
+
+          <div class="envelope-view" id="envelope-view" hidden>
+            <p class="sheet__eyebrow">Scellée pour demain · <span id="env-date">—</span></p>
+            <div class="envelope" aria-hidden="true">
+              <span class="env__letter"></span>
+              <span class="env__side env__side--l"></span>
+              <span class="env__side env__side--r"></span>
+              <span class="env__bottom"></span>
+              <span class="env__flap"><span class="env__flap-shape"></span></span>
+              <span class="env__seal">P</span>
+              <span class="env__postmark"><span>Demain</span><span class="env__date" id="postmark-date">—</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOK -->
+      <figure class="book" id="book">
+        <button class="book__frame" type="button" id="book-frame" aria-expanded="false" aria-label="Ouvrir le carnet Le Haut-Vol">
+          <span class="book__stage" aria-hidden="true">
+            <span class="book__shadow" id="book-shadow"></span>
+
+            <span class="book__slot is-current" data-book="0"
+                  style="--cover:#f8dccb;--cover-type:#171412;--spine:#ff9f80;">
+              <span class="book__3d" id="book-3d-0">
+                <span class="book__back"></span>
+                <span class="book__edge"></span>
+                <span class="book__spine"><span>Le Haut-Vol</span></span>
+                <span class="book__page">
+                  <span class="book__page-text">L'attente est le vrai métier. L'oiseau monte, le fauconnier se tait, et tout se joue dans les quatre secondes qui suivent.</span>
+                  <span class="book__folio">1</span>
+                </span>
+                <span class="book__hinge">
+                  <span class="book__cover" id="book-cover-0">
+                    <span class="book__cover-front">
+                      <svg class="book__art" viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice">
+                        <rect width="100" height="139" fill="#f8dccb"/>
+                        <circle cx="50" cy="92" r="34" fill="#fbe7da"/>
+                        <path d="M20 92a30 30 0 0 1 60 0Z" fill="#ff9f80"/>
+                        <rect y="92" width="100" height="47" fill="#f3c7ae"/>
+                        <rect x="16" y="102" width="68" height="2.4" rx="1.2" fill="#eab295"/>
+                        <rect x="26" y="111" width="48" height="2.4" rx="1.2" fill="#eab295"/>
+                        <rect x="36" y="120" width="28" height="2.4" rx="1.2" fill="#eab295"/>
+                      </svg>
+                      <span class="book__title"><span>Le</span><span>haut-</span><span>vol</span></span>
+                      <span class="book__byline"><span>Fauconnerie du Pèlerin</span></span>
+                    </span>
+                    <span class="book__cover-inside">
+                      <span class="book__chapter">Chapitre premier</span>
+                      <span class="book__inside-title">L'attente</span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+            </span>
+
+            <span class="book__slot" data-book="1"
+                  style="--cover:#d3e3d2;--cover-type:#171412;--spine:#8fb59a;">
+              <span class="book__3d" id="book-3d-1">
+                <span class="book__back"></span>
+                <span class="book__edge"></span>
+                <span class="book__spine"><span>Le Bas-Vol</span></span>
+                <span class="book__page">
+                  <span class="book__page-text">Sous les futaies, tout est court. Le poing part, l'autour suit la ligne, et le bois referme le silence derrière eux.</span>
+                  <span class="book__folio">2</span>
+                </span>
+                <span class="book__hinge">
+                  <span class="book__cover" id="book-cover-1">
+                    <span class="book__cover-front">
+                      <svg class="book__art" viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice">
+                        <rect width="100" height="139" fill="#d3e3d2"/>
+                        <circle cx="70" cy="86" r="30" fill="#e6efdf"/>
+                        <circle cx="70" cy="86" r="14" fill="#f6efd9"/>
+                        <rect x="12" y="112" width="56" height="10" rx="1.5" fill="#8fb59a"/>
+                        <rect x="18" y="102" width="46" height="10" rx="1.5" fill="#a9c8b1"/>
+                        <rect x="14" y="92" width="40" height="10" rx="1.5" fill="#f2e9d6"/>
+                        <rect y="122" width="100" height="17" fill="#bcd4bd"/>
+                      </svg>
+                      <span class="book__title"><span>Le</span><span>bas-</span><span>vol</span></span>
+                      <span class="book__byline"><span>Fauconnerie du Pèlerin</span></span>
+                    </span>
+                    <span class="book__cover-inside">
+                      <span class="book__chapter">Chapitre premier</span>
+                      <span class="book__inside-title">Le poing</span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+            </span>
+
+            <span class="book__slot" data-book="2"
+                  style="--cover:#e2daf0;--cover-type:#171412;--spine:#b4a6d8;">
+              <span class="book__3d" id="book-3d-2">
+                <span class="book__back"></span>
+                <span class="book__edge"></span>
+                <span class="book__spine"><span>Les Rapaces</span></span>
+                <span class="book__page">
+                  <span class="book__page-text">Quatre portraits, quatre manières de tuer le vide. Le pèlerin tombe, le grand-duc glisse, la buse chasse en famille.</span>
+                  <span class="book__folio">3</span>
+                </span>
+                <span class="book__hinge">
+                  <span class="book__cover" id="book-cover-2">
+                    <span class="book__cover-front">
+                      <svg class="book__art" viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice">
+                        <rect width="100" height="139" fill="#e2daf0"/>
+                        <circle cx="84" cy="30" r="7" fill="#f6f1fb"/>
+                        <path d="M92 139c-10-14-34-14-30-28s24-12 14-26-46-6-50-18" fill="none" stroke="#b4a6d8" stroke-width="8" stroke-linecap="round"/>
+                        <g fill="#f6f1fb">
+                          <circle cx="79" cy="128" r="1.6"/><circle cx="65" cy="116" r="1.6"/>
+                          <circle cx="73" cy="100" r="1.6"/><circle cx="60" cy="88" r="1.6"/>
+                          <circle cx="42" cy="82" r="1.6"/>
+                        </g>
+                      </svg>
+                      <span class="book__title"><span>Les</span><span>ra-</span><span>paces</span></span>
+                      <span class="book__byline"><span>Fauconnerie du Pèlerin</span></span>
+                    </span>
+                    <span class="book__cover-inside">
+                      <span class="book__chapter">Chapitre premier</span>
+                      <span class="book__inside-title">Le vide</span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+            </span>
+
+            <span class="book__slot" data-book="3"
+                  style="--cover:#d3e6f1;--cover-type:#171412;--spine:#a3c8de;">
+              <span class="book__3d" id="book-3d-3">
+                <span class="book__back"></span>
+                <span class="book__edge"></span>
+                <span class="book__spine"><span>Notes de vol</span></span>
+                <span class="book__page">
+                  <span class="book__page-text">Une page par oiseau, une page par mue. Ce qui se transmet ici ne s'écrit pas dans les manuels.</span>
+                  <span class="book__folio">4</span>
+                </span>
+                <span class="book__hinge">
+                  <span class="book__cover" id="book-cover-3">
+                    <span class="book__cover-front">
+                      <svg class="book__art" viewBox="0 0 100 139" preserveAspectRatio="xMidYMid slice">
+                        <rect width="100" height="139" fill="#d3e6f1"/>
+                        <g fill="#a3c8de">
+                          <circle cx="20" cy="84" r="3.4"/><circle cx="35" cy="84" r="3.4"/>
+                          <circle cx="50" cy="84" r="3.4"/><circle cx="65" cy="84" r="3.4"/>
+                          <circle cx="80" cy="84" r="3.4"/>
+                          <circle cx="20" cy="95" r="3.4"/><circle cx="35" cy="95" r="3.4"/>
+                          <circle cx="50" cy="95" r="3.4"/><circle cx="65" cy="95" r="3.4"/>
+                          <circle cx="80" cy="95" r="3.4"/>
+                          <circle cx="20" cy="106" r="3.4"/><circle cx="35" cy="106" r="3.4"/>
+                          <circle cx="65" cy="106" r="3.4"/><circle cx="80" cy="106" r="3.4"/>
+                        </g>
+                        <circle cx="50" cy="106" r="5" fill="#ff9f80"/>
+                      </svg>
+                      <span class="book__title"><span>Notes</span><span>de</span><span>vol</span></span>
+                      <span class="book__byline"><span>Fauconnerie du Pèlerin</span></span>
+                    </span>
+                    <span class="book__cover-inside">
+                      <span class="book__chapter">Chapitre premier</span>
+                      <span class="book__inside-title">La mue</span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </span>
+        </button>
+
+        <figcaption class="book__cap">
+          <span class="book__label" id="book-label">Le dernier carnet</span>
+          <span class="book__topics" id="book-topics">Pèlerin<i>/</i>Piqué<i>/</i>Rappel</span>
+          <a class="book__arrow" href="#carnet" aria-label="Voir tous les carnets">
+            <span class="btn__mark btn__mark--sm" aria-hidden="true">
+              <svg class="btn__arrow btn__arrow--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              <svg class="btn__arrow btn__arrow--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </a>
+        </figcaption>
+      </figure>
+
+      <ul class="socials" aria-label="Nous suivre">
+        <li><a href="#contact">Instagram</a></li>
+        <li aria-hidden="true"><i>/</i></li>
+        <li><a href="#contact">YouTube</a></li>
+        <li aria-hidden="true"><i>/</i></li>
+        <li><a href="#contact">Newsletter</a></li>
+      </ul>
+
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN ============ -->
+<main>
+
+  <!-- RAPACES -->
+  <section class="sec" id="rapaces">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <p class="sec__eyebrow">Les oiseaux</p>
+        <h2 class="sec__title">Quatre rapaces,<br>quatre façons de voler.</h2>
+        <p class="sec__lead">
+          Chaque oiseau est suivi, pesé et volé individuellement. Un faucon ne se dresse pas
+          comme un autour, et aucun des deux ne se dresse comme un grand-duc.
+        </p>
+      </header>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card__media">
+            <div class="card__fallback" aria-hidden="true"></div>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Faucon_p%C3%A8lerin_Peregrine_Falcon_Falco_peregrinus_%2837431506721%29.jpg/960px-Faucon_p%C3%A8lerin_Peregrine_Falcon_Falco_peregrinus_%2837431506721%29.jpg"
+                 alt="Faucon pèlerin en vol" loading="lazy" decoding="async"
+                 onerror="this.parentElement.classList.add('is-empty')">
+            <span class="card__num">01</span>
+          </div>
+          <h3 class="card__name">Faucon pèlerin</h3>
+          <p class="card__latin">Falco peregrinus</p>
+          <p class="card__text">
+            Le plus rapide du vivant : près de 320 km/h en piqué. Volé en haut-vol, il monte
+            en attente au-dessus de la falaise et attend un leurre, pas un ordre.
+          </p>
+          <ul class="card__tags"><li>Haut-vol</li><li>Piqué</li><li>Falaises</li></ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__media">
+            <div class="card__fallback" aria-hidden="true"></div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/Northern_Goshawk_ad_M2.jpg"
+                 alt="Autour des palombes perché" loading="lazy" decoding="async"
+                 onerror="this.parentElement.classList.add('is-empty')">
+            <span class="card__num">02</span>
+          </div>
+          <h3 class="card__name">Autour des palombes</h3>
+          <p class="card__latin">Accipiter gentilis</p>
+          <p class="card__text">
+            L'oiseau des bois. Court, nerveux, il chasse à la ligne entre les troncs.
+            Le bas-vol ne pardonne aucune approximation de poing.
+          </p>
+          <ul class="card__tags"><li>Bas-vol</li><li>Futaie</li><li>Poursuite</li></ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__media">
+            <div class="card__fallback" aria-hidden="true"></div>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Bubo_bubo_sibiricus_-_01.JPG/960px-Bubo_bubo_sibiricus_-_01.JPG"
+                 alt="Grand-duc d'Europe" loading="lazy" decoding="async"
+                 onerror="this.parentElement.classList.add('is-empty')">
+            <span class="card__num">03</span>
+          </div>
+          <h3 class="card__name">Grand-duc d'Europe</h3>
+          <p class="card__latin">Bubo bubo</p>
+          <p class="card__text">
+            Le silence fait oiseau. Plumes de bord d'aile en peigne, vol inaudible.
+            Il travaille la nuit, et le public ne l'entend jamais venir.
+          </p>
+          <ul class="card__tags"><li>Nocturne</li><li>Silence</li><li>Spectacle</li></ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__media">
+            <div class="card__fallback" aria-hidden="true"></div>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Parabuteo_unicinctus_-_01.jpg/960px-Parabuteo_unicinctus_-_01.jpg"
+                 alt="Buse de Harris sur un perchoir" loading="lazy" decoding="async"
+                 onerror="this.parentElement.classList.add('is-empty')">
+            <span class="card__num">04</span>
+          </div>
+          <h3 class="card__name">Buse de Harris</h3>
+          <p class="card__latin">Parabuteo unicinctus</p>
+          <p class="card__text">
+            La seule à chasser en groupe. Trois oiseaux se relaient, se coupent la route,
+            se passent la proie. C'est l'école du travail à plusieurs.
+          </p>
+          <ul class="card__tags"><li>Meute</li><li>Plaine</li><li>Initiation</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOLS -->
+  <section class="sec sec--ink" id="vols">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <p class="sec__eyebrow">Les vols</p>
+        <h2 class="sec__title">Trois manières<br>de lâcher un oiseau.</h2>
+      </header>
+
+      <ol class="vols">
+        <li class="vol reveal">
+          <span class="vol__num">I</span>
+          <h3 class="vol__name">Le haut-vol</h3>
+          <p class="vol__text">
+            L'oiseau monte jusqu'à n'être qu'un point. On ne le rappelle pas : on l'appelle.
+            Un leurre tourne au bout d'une corde, le pèlerin plie, et la falaise entière
+            siffle. C'est le vol des falaises et des grands espaces.
+          </p>
+          <p class="vol__meta">Pèlerin · Gerfaut · Hobereau</p>
+        </li>
+        <li class="vol reveal">
+          <span class="vol__num">II</span>
+          <h3 class="vol__name">Le bas-vol</h3>
+          <p class="vol__text">
+            Tout se passe sous la canopée, à hauteur de poing. L'autour part du gant,
+            coupe, revient. Le fauconnier marche, s'arrête, écoute. Le bois donne le rythme,
+            jamais l'inverse.
+          </p>
+          <p class="vol__meta">Autour · Épervier · Buse</p>
+        </li>
+        <li class="vol reveal">
+          <span class="vol__num">III</span>
+          <h3 class="vol__name">Le vol d'effarouchement</h3>
+          <p class="vol__text">
+            Un vol utile : aéroports, cultures, sites sensibles. L'oiseau ne tue pas,
+            il déplace. Deux passages suffisent à vider une plaine de ses nuisibles —
+            sans un coup de feu.
+          </p>
+          <p class="vol__meta">Harris · Faucon lanier</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- DRESSAGE -->
+  <section class="sec" id="dressage">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <p class="sec__eyebrow">Le dressage</p>
+        <h2 class="sec__title">On ne dresse pas<br>un rapace. On s'accorde.</h2>
+        <p class="sec__lead">
+          Quatre étapes, deux à trois ans, beaucoup de patience. Un oiseau mal affaité
+          ne revient pas — et un oiseau qui ne revient pas est un oiseau perdu.
+        </p>
+      </header>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__when">0 – 3 mois</span>
+          <h3 class="step__name">L'imprégnation</h3>
+          <p class="step__text">L'oiseau apprend l'humain, la main, la voix, le bruit des cloches. Rien ne s'enseigne encore : tout se supporte.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__when">3 – 8 mois</span>
+          <h3 class="step__name">L'affaitage</h3>
+          <p class="step__text">Le leurre, le gant, la longe. On construit la confiance par le poids : l'oiseau revient parce qu'il y trouve son compte.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__when">8 – 18 mois</span>
+          <h3 class="step__name">Le vol au leurre</h3>
+          <p class="step__text">On coupe la longe. Le leurre tourne de plus en plus haut, de plus en plus loin. Le rappel devient un réflexe, pas une contrainte.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__when">18 mois et +</span>
+          <h3 class="step__name">La chasse</h3>
+          <p class="step__text">Le vrai vol. L'oiseau travaille pour lui, le fauconnier pour l'oiseau. C'est là que la maison juge son ouvrage.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CARNET -->
+  <section class="sec sec--paper" id="carnet">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <p class="sec__eyebrow">Le carnet</p>
+        <h2 class="sec__title">Ce qu'on note,<br>on ne l'oublie pas.</h2>
+        <p class="sec__lead">
+          Poids, mue, temps de vol, météo, humeur. Quatre carnets tenus à la main depuis
+          l'ouverture de la maison.
+        </p>
+      </header>
+
+      <div class="ledger reveal">
+        <div class="ledger__row ledger__row--head">
+          <span>Volume</span><span>Sujet</span><span>Ouvert</span><span>État</span>
+        </div>
+        <div class="ledger__row"><span>I</span><span>Le haut-vol</span><span>1987</span><span class="ledger__state">Relié</span></div>
+        <div class="ledger__row"><span>II</span><span>Le bas-vol</span><span>1994</span><span class="ledger__state">Relié</span></div>
+        <div class="ledger__row"><span>III</span><span>Les rapaces</span><span>2003</span><span class="ledger__state">Relié</span></div>
+        <div class="ledger__row"><span>IV</span><span>Notes de vol</span><span>2026</span><span class="ledger__state ledger__state--live">En cours</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec sec--ink" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div class="contact__left reveal">
+          <p class="sec__eyebrow">Venir voler</p>
+          <h2 class="sec__title">Une heure au poing<br>change une journée.</h2>
+          <p class="sec__lead">
+            Initiation, baptême de vol, journée complète ou spectacle privé.
+            Sur réservation, du mercredi au dimanche, d'avril à octobre.
+          </p>
+
+          <address class="contact__addr">
+            <span>Hameau des Aiguières</span>
+            <span>26110 Venterol — Drôme</span>
+            <a href="mailto:vol@fauconnerie-du-pelerin.fr">vol@fauconnerie-du-pelerin.fr</a>
+            <a href="tel:+33475000000">04 75 00 00 00</a>
+          </address>
+        </div>
+
+        <div class="contact__right reveal">
+          <table class="rates">
+            <caption class="sr-only">Tarifs des prestations</caption>
+            <tbody>
+              <tr><th scope="row">Initiation au poing<span>1 h 30 · 4 personnes max</span></th><td>65 €</td></tr>
+              <tr><th scope="row">Baptême de vol<span>3 h · 2 personnes max</span></th><td>140 €</td></tr>
+              <tr><th scope="row">Journée fauconnier<span>6 h · repas compris</span></th><td>260 €</td></tr>
+              <tr><th scope="row">Spectacle privé<span>Sur site · jusqu'à 200 personnes</span></th><td>Sur devis</td></tr>
+            </tbody>
+          </table>
+          <a class="btn btn--wide" href="mailto:vol@fauconnerie-du-pelerin.fr">
+            <span class="btn__label">Réserver une date</span>
+            <span class="btn__mark" aria-hidden="true">
+              <svg class="btn__arrow btn__arrow--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              <svg class="btn__arrow btn__arrow--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p class="foot__brand">Fauconnerie du Pèlerin</p>
+    <p class="foot__note">
+      Maison fondée en 1987. Oiseaux issus d'élevage, bagués et déclarés.
+      Certificat de capacité n° 26-1987-0142.
+    </p>
+    <ul class="foot__links">
+      <li><a href="#top">Haut de page</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact">Mentions légales</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
