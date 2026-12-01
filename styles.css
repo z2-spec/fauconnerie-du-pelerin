@@ -1429,6 +1429,37 @@ body.is-live .name__last[data-mask] {
   transition: background .3s ease, padding .3s ease;
 }
 
+a.ledger__row {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.ledger__row .ledger__state::after {
+  content: "↗";
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity .3s ease, transform .35s var(--ease);
+}
+
+a.ledger__row:hover .ledger__state::after,
+a.ledger__row:focus-visible .ledger__state::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+a.ledger__row:hover > span:nth-child(2),
+a.ledger__row:focus-visible > span:nth-child(2) {
+  color: var(--accent);
+  transition: color .3s ease;
+}
+
+a.ledger__row > span:nth-child(2) { transition: color .3s ease; }
+
 .ledger__row:not(.ledger__row--head):hover {
   background: rgba(255, 255, 255, .5);
   padding-left: 16px;

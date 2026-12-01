@@ -24,12 +24,34 @@ puis <http://127.0.0.1:8123/>.
 
 ```
 .
-├── index.html     # tout le balisage, contenu éditorial en clair
-├── styles.css     # design system : tokens → splash → héros → sections → responsive
-└── app.js         # comportements : IIFE, aucun module, aucune dépendance
+├── index.html             # tout le balisage, contenu éditorial en clair
+├── styles.css             # design system : tokens → splash → héros → sections → responsive
+├── carnet.css             # mise en page des quatre volumes (s'appuie sur styles.css)
+├── app.js                 # comportements : IIFE, aucun module, aucune dépendance
+├── carnet-haut-vol.html   # Volume I   — Le haut-vol sur la falaise
+├── carnet-bas-vol.html    # Volume II  — Le bas-vol dans les bois
+├── carnet-rapaces.html    # Volume III — Les rapaces
+└── carnet-notes.html      # Volume IV  — Notes de vol, saison 2026
 ```
 
-Aucun bundler, aucun `package.json`. Les trois fichiers sont servis tels quels.
+Aucun bundler, aucun `package.json`. Les fichiers sont servis tels quels.
+
+---
+
+## Le carnet
+
+La section « Le carnet » de la page d'accueil est un registre de quatre lignes. Chaque ligne est un lien vers une page de volume.
+
+| Volume | Page | Contenu |
+|---|---|---|
+| I | `carnet-haut-vol.html` | L'attente, le piqué, l'échange. La technique du pèlerin sur la falaise, depuis Marthe Ayguesparse (1743). |
+| II | `carnet-bas-vol.html` | L'autour et l'épervier, le chien, la poursuite courte. Ouvert en 1994. |
+| III | `carnet-rapaces.html` | Les quatre oiseaux de la maison : pèlerin, autour, grand-duc, buse de Harris. Anatomie commune, exigences de chacun. |
+| IV | `carnet-notes.html` | Le volume en cours : oiseaux sur les blocs, pesées de la semaine, calendrier, et le jeune mâle qui n'a pas encore de nom. |
+
+Les quatre pages sont du HTML statique complet — pas de `?id=`, pas de routage JS. Elles s'ouvrent en `file://`, s'indexent, et partagent `styles.css`, `carnet.css` et `app.js` sans modification : chaque bloc de `app.js` est gardé par la présence de son élément, donc les comportements absents d'une page ne lèvent rien.
+
+Chaque page porte : fil d'Ariane, en-tête de volume avec numéro en contour, sommaire latéral collant (repères + liens), pagination vers le volume précédent et le suivant, et le pied de page commun.
 
 ---
 
