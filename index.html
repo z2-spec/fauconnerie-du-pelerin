@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&family=Figtree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
 
 <noscript>
   <style>
@@ -135,11 +135,16 @@
               <path d="M44 30h12"/>
             </svg>
           </div>
-          <img class="plate__img" id="hero-img"
-               src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Peregrine_falcon_portrait.jpg/960px-Peregrine_falcon_portrait.jpg"
-               alt="Faucon pèlerin perché, regard fixé hors cadre"
-               width="960" height="1248" fetchpriority="high" decoding="async"
-               onerror="this.closest('.plate').classList.add('is-empty')">
+          <button class="plate__open" type="button"
+                  data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Peregrine_falcon_portrait.jpg/1280px-Peregrine_falcon_portrait.jpg"
+                  data-cap="Faucon pèlerin perché. Photo : Dhairya Dixit, CC BY-SA 4.0."
+                  aria-label="Agrandir la photo : faucon pèlerin perché">
+            <img class="plate__img" id="hero-img"
+                 src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Peregrine_falcon_portrait.jpg/960px-Peregrine_falcon_portrait.jpg"
+                 alt="Faucon pèlerin perché, regard fixé hors cadre"
+                 width="960" height="1248" fetchpriority="high" decoding="async"
+                 onerror="this.closest('.plate').classList.add('is-empty')">
+          </button>
           <figcaption class="plate__cap">
             <span>Falco peregrinus</span>
             <span>Planche I</span>
@@ -399,13 +404,16 @@
 
       <div class="cards">
         <article class="card reveal">
-          <div class="card__media">
+          <button class="card__media" type="button"
+                  data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Faucon_p%C3%A8lerin_Peregrine_Falcon_Falco_peregrinus_%2837431506721%29.jpg/1280px-Faucon_p%C3%A8lerin_Peregrine_Falcon_Falco_peregrinus_%2837431506721%29.jpg"
+                  data-cap="Faucon pèlerin en vol. Photo : Christian Fritschi, CC BY 2.0."
+                  aria-label="Agrandir la photo : faucon pèlerin en vol">
             <div class="card__fallback" aria-hidden="true"></div>
             <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Faucon_p%C3%A8lerin_Peregrine_Falcon_Falco_peregrinus_%2837431506721%29.jpg/960px-Faucon_p%C3%A8lerin_Peregrine_Falcon_Falco_peregrinus_%2837431506721%29.jpg"
                  alt="Faucon pèlerin en vol" loading="lazy" decoding="async"
                  onerror="this.parentElement.classList.add('is-empty')">
             <span class="card__num">01</span>
-          </div>
+          </button>
           <h3 class="card__name">Faucon pèlerin</h3>
           <p class="card__latin">Falco peregrinus</p>
           <p class="card__text">
@@ -416,13 +424,16 @@
         </article>
 
         <article class="card reveal">
-          <div class="card__media">
+          <button class="card__media" type="button"
+                  data-full="https://upload.wikimedia.org/wikipedia/commons/8/81/Northern_Goshawk_ad_M2.jpg"
+                  data-cap="Autour des palombes. Photo : Norbert Kenntner, CC BY-SA 3.0."
+                  aria-label="Agrandir la photo : autour des palombes">
             <div class="card__fallback" aria-hidden="true"></div>
             <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/Northern_Goshawk_ad_M2.jpg"
                  alt="Autour des palombes perché" loading="lazy" decoding="async"
                  onerror="this.parentElement.classList.add('is-empty')">
             <span class="card__num">02</span>
-          </div>
+          </button>
           <h3 class="card__name">Autour des palombes</h3>
           <p class="card__latin">Accipiter gentilis</p>
           <p class="card__text">
@@ -433,13 +444,16 @@
         </article>
 
         <article class="card reveal">
-          <div class="card__media">
+          <button class="card__media" type="button"
+                  data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Bubo_bubo_sibiricus_-_01.JPG/1280px-Bubo_bubo_sibiricus_-_01.JPG"
+                  data-cap="Grand-duc de Sibérie. Photo : Carlos Delgado, CC BY-SA 4.0."
+                  aria-label="Agrandir la photo : grand-duc d'Europe">
             <div class="card__fallback" aria-hidden="true"></div>
             <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Bubo_bubo_sibiricus_-_01.JPG/960px-Bubo_bubo_sibiricus_-_01.JPG"
                  alt="Grand-duc d'Europe" loading="lazy" decoding="async"
                  onerror="this.parentElement.classList.add('is-empty')">
             <span class="card__num">03</span>
-          </div>
+          </button>
           <h3 class="card__name">Grand-duc d'Europe</h3>
           <p class="card__latin">Bubo bubo</p>
           <p class="card__text">
@@ -450,13 +464,16 @@
         </article>
 
         <article class="card reveal">
-          <div class="card__media">
+          <button class="card__media" type="button"
+                  data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Parabuteo_unicinctus_-_01.jpg/1280px-Parabuteo_unicinctus_-_01.jpg"
+                  data-cap="Buse de Harris. Photo : Carlos Delgado, CC BY-SA 4.0."
+                  aria-label="Agrandir la photo : buse de Harris">
             <div class="card__fallback" aria-hidden="true"></div>
             <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Parabuteo_unicinctus_-_01.jpg/960px-Parabuteo_unicinctus_-_01.jpg"
                  alt="Buse de Harris sur un perchoir" loading="lazy" decoding="async"
                  onerror="this.parentElement.classList.add('is-empty')">
             <span class="card__num">04</span>
-          </div>
+          </button>
           <h3 class="card__name">Buse de Harris</h3>
           <p class="card__latin">Parabuteo unicinctus</p>
           <p class="card__text">
@@ -629,6 +646,27 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<!-- ============ VISIONNEUSE ============ -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="lb__bar">
+    <p class="lb__title" id="lb-title">Visionneuse</p>
+    <button class="lb__close" id="lb-close" type="button">Fermer</button>
+  </div>
+  <div class="lb__stage">
+    <figure class="lb__fig">
+      <img class="lb__img" id="lb-img" src="" alt="" decoding="async">
+      <figcaption class="lb__cap" id="lb-cap"></figcaption>
+    </figure>
+    <button class="lb__nav lb__nav--prev" id="lb-prev" type="button" aria-label="Photo précédente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    </button>
+    <button class="lb__nav lb__nav--next" id="lb-next" type="button" aria-label="Photo suivante">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    </button>
+  </div>
+  <p class="lb__count" id="lb-count"></p>
+</div>
+
+<script src="app.js?v=4"></script>
 </body>
 </html>

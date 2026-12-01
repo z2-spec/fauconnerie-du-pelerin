@@ -89,10 +89,15 @@
       window.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
 
       document.addEventListener('pointerover', (e) => {
-        const hit = e.target instanceof Element
-          ? e.target.closest('a, button, .book__frame, .card__media')
-          : null;
-        cursor.classList.toggle('is-link', Boolean(hit));
+        const target = e.target instanceof Element ? e.target : null;
+        if (!target) {
+          cursor.classList.remove('is-link', 'is-open');
+          return;
+        }
+        const opener = target.closest('[data-full], .book__frame');
+        const hit = target.closest('a, button');
+        cursor.classList.toggle('is-open', Boolean(opener));
+        cursor.classList.toggle('is-link', Boolean(hit || opener));
       });
 
       document.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
@@ -461,6 +466,82 @@
     }, { threshold: [0.08, 0.3, 0.6, 0.9] });
 
     sections.forEach((s) => navIo.observe(s));
+  }
+
+  /* ------------------------------------------------------------ 9. VISIONNEUSE */
+  const lb = $('#lb');
+  const shots = $$('[data-full]');
+
+  if (lb && shots.length) {
+    const lbImg = $('#lb-img');
+    const lbCap = $('#lb-cap');
+    const lbCount = $('#lb-count');
+    const lbClose = $('#lb-close');
+    const lbPrev = $('#lb-prev');
+    const lbNext = $('#lb-next');
+    const lbStage = lb.querySelector('.lb__stage');
+    let index = 0;
+    let lastFocus = null;
+    let open = false;
+
+    const render = () => {
+      const shot = shots[index];
+      lbImg.src = shot.getAttribute('data-full');
+      lbImg.alt = shot.getAttribute('data-cap') || '';
+      lbCap.textContent = shot.getAttribute('data-cap') || '';
+      lbCount.textContent = (index + 1) + ' / ' + shots.length;
+      lbPrev.disabled = index === 0;
+      lbNext.disabled = index === shots.length - 1;
+    };
+
+    const show = (i) => {
+      index = Math.max(0, Math.min(shots.length - 1, i));
+      render();
+      if (open) return;
+      open = true;
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.classList.add('is-locked');
+      lbClose.focus();
+    };
+
+    const hide = () => {
+      if (!open) return;
+      open = false;
+      lb.hidden = true;
+      document.body.classList.remove('is-locked');
+      lbImg.removeAttribute('src');
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    };
+
+    shots.forEach((shot, i) => {
+      shot.addEventListener('click', (e) => {
+        e.preventDefault();
+        show(i);
+      });
+    });
+
+    lbClose.addEventListener('click', hide);
+    lbPrev.addEventListener('click', () => show(index - 1));
+    lbNext.addEventListener('click', () => show(index + 1));
+
+    lbStage.addEventListener('click', (e) => {
+      if (e.target === lbStage) hide();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!open) return;
+      if (e.key === 'Escape') { e.preventDefault(); hide(); return; }
+      if (e.key === 'ArrowLeft' && index > 0) { e.preventDefault(); show(index - 1); return; }
+      if (e.key === 'ArrowRight' && index < shots.length - 1) { e.preventDefault(); show(index + 1); return; }
+      if (e.key === 'Tab') {
+        const focusables = [lbClose, lbPrev, lbNext].filter((el) => !el.disabled);
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
   }
 
   /* ------------------------------------------------------------ 8. LIENS INTERNES */
